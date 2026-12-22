@@ -37,3 +37,10 @@ rendered file. Same flags as `repo-settings.sh`.
 Add a row to the table of each script, then run both scripts and both `--verify` runs. The
 required checks are the job names of the repo's CI, as `ORG_CONVENTIONS.md` in pontiki-ab/gha
 says.
+
+The Renovate caller passes the repo secret `RENOVATE_TOKEN`. Personal repos have no organization
+secrets, so set it on the repo before the rollout:
+
+```bash
+gh secret set RENOVATE_TOKEN -R yama6a/<repo>
+```
